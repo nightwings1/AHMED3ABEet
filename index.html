@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>أنا نياك امك</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary: #f87171;
+      --secondary: #0f172a;
+      --accent: #fca5a5;
+      --glass: rgba(255,255,255,0.05);
+    }
+    *{box-sizing:border-box; margin:0; padding:0;}
+    html,body{height:100%; font-family:'Tajawal', sans-serif; overflow:hidden;}
+
+    body{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(120deg, var(--secondary), var(--primary), var(--accent));
+      background-size: 400% 400%;
+      animation: gradientBG 20s ease infinite;
+      position: relative;
+    }
+
+    @keyframes gradientBG{
+      0%{background-position:0% 50%;}
+      25%{background-position:50% 50%;}
+      50%{background-position:100% 50%;}
+      75%{background-position:50% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    /* نجوم متحركة */
+    .star{
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #fff;
+      border-radius: 50%;
+      animation: starMove linear infinite;
+    }
+
+    @keyframes starMove{
+      0%{transform: translateY(0) translateX(0); opacity:1;}
+      100%{transform: translateY(-600px) translateX(200px); opacity:0;}
+    }
+
+    .card{
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border-radius: 45px;
+      padding: 90px 70px;
+      text-align: center;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.8);
+      opacity:0;
+      transform: translateY(100px) rotateX(15deg);
+      animation: cardEntrance 2s ease-out forwards, cardBounce 3s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes cardEntrance{
+      to{opacity:1; transform: translateY(0) rotateX(0deg);}
+    }
+
+    @keyframes cardBounce{
+      0%,100%{transform: translateY(0) rotateX(0deg);}
+      50%{transform: translateY(-20px) rotateX(5deg);}
+    }
+
+    .headline{
+      font-size:clamp(50px, 9vw, 140px);
+      font-weight:900;
+      color: #fff;
+      text-shadow: 4px 4px 30px rgba(0,0,0,0.7);
+      animation: headlinePulse 3s ease-in-out infinite alternate, headlineColor 6s ease-in-out infinite alternate, headlineShake 4s ease-in-out infinite;
+    }
+
+    @keyframes headlinePulse{
+      0%{transform: scale(1);}
+      50%{transform: scale(1.12);}
+      100%{transform: scale(1);}
+    }
+
+    @keyframes headlineColor{
+      0%{color:#fff;}
+      50%{color: #ff3b3b;}
+      100%{color:#fff;}
+    }
+
+    @keyframes headlineShake{
+      0%,100%{transform: translateX(0) scale(1);}
+      25%{transform: translateX(-6px) scale(1.03);}
+      50%{transform: translateX(6px) scale(1.03);}
+      75%{transform: translateX(-6px) scale(1.03);}
+    }
+
+    .sub{
+      font-size:clamp(18px, 2vw, 28px);
+      color: #ffe4e6;
+      margin-top:30px;
+      opacity:0;
+      animation: subEntrance 2s ease forwards 1s, subBounce 3s ease-in-out infinite;
+    }
+
+    @keyframes subEntrance{
+      to{opacity:1; transform: translateY(0) rotate(0deg);}
+      from{opacity:0; transform: translateY(35px) rotate(-5deg);}
+    }
+
+    @keyframes subBounce{
+      0%,100%{transform: translateY(0);}
+      50%{transform: translateY(-10px);}
+    }
+
+    .controls{
+      position: fixed;
+      left:20px;
+      bottom:20px;
+      display:flex;
+      gap:12px;
+      z-index:50;
+    }
+
+    .btn{
+      background: var(--glass);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #fff;
+      padding:16px 22px;
+      border-radius:18px;
+      cursor:pointer;
+      font-weight:600;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s, background 0.3s;
+      animation: btnPulse 2s ease-in-out infinite alternate;
+    }
+
+    .btn:hover{
+      transform: scale(1.18) rotate(-3deg);
+      background: rgba(255,255,255,0.25);
+    }
+
+    @keyframes btnPulse{
+      0%{transform: scale(1);}
+      50%{transform: scale(1.08);}
+      100%{transform: scale(1);}
+    }
+
+    footer{
+      position: fixed;
+      bottom: 15px;
+      width: 100%;
+      text-align: center;
+      color: rgba(255,255,255,0.9);
+      font-size: 16px;
+      animation: footerPulse 5s ease-in-out infinite alternate, footerGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes footerPulse{
+      0%{opacity:0.5;}
+      50%{opacity:1;}
+      100%{opacity:0.5;}
+    }
+
+    @keyframes footerGlow{
+      0%{text-shadow:0 0 5px rgba(255,255,255,0.3);}
+      50%{text-shadow:0 0 25px rgba(255,0,0,0.8);}
+      100%{text-shadow:0 0 5px rgba(255,255,255,0.3);}
+    }
+
+    @media (max-width:420px){
+      .card{padding:60px 35px;}
+      .headline{font-size:clamp(35px, 8vw, 100px);}
+      .sub{font-size:clamp(16px, 2vw, 22px);}
+    }
+  </style>
+</head>
+<body>
+  <!-- نجوم خلفية -->
+  <script>
+    for(let i=0;i<50;i++){
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.left = Math.random()*100 + '%';
+      star.style.top = Math.random()*100 + '%';
+      star.style.width = (Math.random()*3+1) + 'px';
+      star.style.height = (Math.random()*3+1) + 'px';
+      star.style.animationDuration = (5+Math.random()*5) + 's';
+      document.body.appendChild(star);
+    }
+  </script>
+
+  <main class="card">
+    <h1 class="headline">أنا نياك امك </h1>
+    <p class="sub">مرحبًا بك في الصفحة الحديثة  لعرض كسمك المهتري يا احمد +201105980378!</p>
+  </main>
+
+  <footer>
+    &copy; 2025 جميع الحقوق محفوظة لمعين يلي ناك امك بالديك
+  </footer>
+
+  <div class="controls">
+    <button class="btn" onclick="copyHTML()">نسخ الكود</button>
+    <button class="btn" onclick="downloadFile()">تحميل index.html</button>
+  </div>
+
+  <script>
+    function copyHTML(){
+      navigator.clipboard.writeText(document.documentElement.outerHTML).then(()=>{
+        alert('تم نسخ الكود إلى الحافظة!');
+      }).catch(()=>{
+        alert('فشل النسخ — يرجى النسخ يدوياً.');
+      });
+    }
+    function downloadFile(){
+      const blob = new Blob([document.documentElement.outerHTML], {type: 'text/html;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
